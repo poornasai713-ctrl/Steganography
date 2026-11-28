@@ -1,0 +1,81 @@
+Author : GUNDULURU POORNA SAI
+Date   : 29-09-2026
+Title  : Steganography Using C
+Description :  This is a Steganography project developed using C language.
+Using this project we can hide a secret text message inside a BMP image and also retrieve 
+the hidden message from the image whenever required.
+
+Using this project we can perform some operations like :
+
+- Encode a secret message into a BMP image
+- Decode the secret message from the encoded image
+- Validate input files
+- Create a new encoded image
+- Read and write image files
+- Hide data using LSB (Least Significant Bit) technique
+
+The project consists of :
+
+- Source Image (.bmp)
+- Secret File (.txt)
+- Encoded Image (.bmp)
+- Decoded Output (.txt)
+
+In this project, we use concepts like :
+
+- Functions
+- Structures
+- File Handling
+- Command Line Arguments
+- Bitwise Operators
+- Strings
+- Arrays
+
+The program checks whether :
+
+- The source image is a valid BMP file.
+- The secret file exists.
+- The image has enough capacity to store the secret data.
+- All files are opened successfully before processing.
+
+Encoding Process :
+
+1. Read the source BMP image.
+2. Read the secret text file.
+3. Copy the BMP header to the output image.
+4. Hide the secret file extension.
+5. Hide the size of the secret data.
+6. Hide the secret message using LSB technique.
+7. Copy the remaining image data.
+8. Generate the encoded BMP image.
+
+Decoding Process :
+
+1. Read the encoded BMP image.
+2. Skip the BMP header.
+3. Extract the secret file extension.
+4. Extract the size of the hidden data.
+5. Recover the secret message.
+6. Store the recovered message into the output file.
+
+This project demonstrates the concept of Image Steganography by securely
+hiding confidential information inside an image without changing its
+visible appearance.
+
+Compling output process :-
+
+Compile:
+    gcc -Wall -Wextra -std=c11 main.c encode.c decode.c -o stego
+
+Encode:
+    ./stego -e beautiful.bmp secret.txt stego.bmp
+
+Decode:
+    ./stego -d stego.bmp
+
+Verify:
+    cat secret.txt
+    cat decoded_output.txt
+    cmp secret.txt decoded_output.txt
+
+If cmp prints nothing, the original and decoded files are identical.
